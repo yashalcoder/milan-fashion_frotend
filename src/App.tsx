@@ -6,7 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Inspiration from "./pages/Inspiration";
 import Quiz from "./pages/Quiz";
+import BodyShapeQuiz from "./pages/BodyShapeQuiz";
 import QuizResults from "./pages/QuizResults";
+import Wardrobe from "./pages/Wardrobe";
 import Live from "./pages/Live";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
@@ -23,7 +25,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/inspiration" element={<Inspiration />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/quiz/body-shape" element={<BodyShapeQuiz />} />
           <Route path="/quiz-results" element={<QuizResults />} />
+          <Route path="/wardrobe" element={<Wardrobe />} />
           <Route path="/live" element={<Live />} />
           <Route path="/profile" element={<Profile />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
