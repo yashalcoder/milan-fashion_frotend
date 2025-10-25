@@ -8,10 +8,21 @@ import outfit1 from "@/assets/outfit-1.jpg";
 import outfit2 from "@/assets/outfit-2.jpg";
 import outfit3 from "@/assets/outfit-3.jpg";
 import outfit4 from "@/assets/outfit-4.jpg";
+import { useState } from "react";
 
 const QuizResults = () => {
   const navigate = useNavigate();
-
+ 
+  const [cart,setCart]=useState(()=>{
+    const saved=localStorage.getItem('cart')
+    return saved ? JSON.parse(saved) :[];
+  })
+  const addToCart=(outfit:any)=>{
+  
+    const newCart=[...cart,outfit];
+    setCart(newCart)
+    localStorage.setItem('cart',JSON.stringify(newCart))
+  }
   const recommendedOutfits = [
     {
       id: 1,
@@ -138,7 +149,7 @@ const QuizResults = () => {
                 
                 <div className="flex items-center justify-between pt-4 border-t">
                   <span className="text-2xl font-bold text-primary">{outfit.price}</span>
-                  <Button className="bg-gradient-to-r from-primary to-secondary shadow-luxury">
+                  <Button className="bg-gradient-to-r from-primary to-secondary shadow-luxury" onClick={()=>{addToCart(outfit)}}>
                     <ShoppingBag className="mr-2 h-4 w-4" />
                     Shop Look
                   </Button>

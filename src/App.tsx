@@ -12,7 +12,8 @@ import Wardrobe from "./pages/Wardrobe";
 import Live from "./pages/Live";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
-
+import CartPage from "./pages/Cart";
+import SuccessPage from './pages/Success'; // ya jahan bhi file save ki ho
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -30,7 +31,12 @@ const App = () => (
           <Route path="/wardrobe" element={<Wardrobe />} />
           <Route path="/live" element={<Live />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/success" element={<SuccessPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+     
+
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

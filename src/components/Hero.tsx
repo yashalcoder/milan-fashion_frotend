@@ -8,7 +8,7 @@ const Hero = () => {
       <div 
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&q=80')",
+          backgroundImage: "url('src/assets/hero_bg.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -39,7 +39,7 @@ const Hero = () => {
             Book Your Session
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
-          <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 backdrop-blur-sm">
+          <Button size="lg" variant="outline" className="border-white text-black hover:bg-white/10 backdrop-blur-sm">
             <Phone className="mr-2 h-5 w-5" />
             Contact Stylist
           </Button>

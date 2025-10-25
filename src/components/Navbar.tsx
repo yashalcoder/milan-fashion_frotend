@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Home, Image, ClipboardList, Video, User } from "lucide-react";
-
+import { Sparkles, Home, Image, ClipboardList, Video, User, ShoppingCart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 const Navbar = () => {
+const cartData = localStorage.getItem("cart");
+const cartCount = cartData ? JSON.parse(cartData).length : 0;
+const navigate=useNavigate();
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto px-4">
@@ -36,7 +39,10 @@ const Navbar = () => {
               Profile
             </Link>
           </div>
-
+           <div className="text-red-500 hover:cursor-pointer" onClick={()=>{navigate('/cart')}} >
+            <div>{cartCount}</div>
+            <ShoppingCart size={20}/>
+           </div>
           <Button className="bg-gradient-to-r from-primary to-secondary text-white shadow-luxury">
             Download App
           </Button>
