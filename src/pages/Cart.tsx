@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ShoppingBag, Trash2, CreditCard, CheckCircle2, XCircle } from 'lucide-react';
+import { endianness } from 'os';
 
 interface OutfitItem {
   id: number;
@@ -18,6 +19,8 @@ interface OutfitItem {
 }
 
 const CartPage = () => {
+const endpoint = import.meta.env.VITE_BACKEND_URL;
+
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [cart, setCart] = useState<OutfitItem[]>([]);
@@ -79,7 +82,7 @@ const CartPage = () => {
     setLoading(true);
     
     try {
-      const response = await fetch('http://localhost:5000/api/create-checkout-session', {
+      const response = await fetch(`${endpoint}/api/create-checkout-session`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
