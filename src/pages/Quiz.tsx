@@ -13,80 +13,80 @@ const Quiz = () => {
       
       <main className="container mx-auto px-4 pt-24 pb-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Quizzes & Tools
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+            Style Assessment Tools
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Find your body shape, discover your color palette, and curate your wardrobe.
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Discover your body shape, explore your color palette, and organize your wardrobe with precision.
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {/* Body Shape Quiz */}
-          <Card className="overflow-hidden hover:shadow-luxury transition-all duration-300 group">
-            <div className="aspect-square overflow-hidden bg-gradient-to-br from-primary/5 to-secondary/5">
+          <Card className="overflow-hidden hover:shadow-luxury transition-all duration-500 group border-border/50">
+            <div className="aspect-square overflow-hidden bg-muted">
               <img 
                 src={bodyShapesImage}
-                alt="Body Shape Types"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Body Shape Assessment"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
-            <CardHeader>
-              <CardTitle className="text-2xl">Body Shape Quiz</CardTitle>
-              <CardDescription className="text-base">
-                A quick 2-step quiz to unlock tailored tips.
+            <CardHeader className="space-y-3">
+              <CardTitle className="text-2xl font-bold">Body Shape Assessment</CardTitle>
+              <CardDescription className="text-base leading-relaxed">
+                Discover your silhouette and receive tailored styling recommendations.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Link to="/quiz/body-shape">
-                <Button className="w-full bg-gradient-to-r from-primary to-secondary shadow-luxury">
-                  Start Quiz
+                <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg h-11">
+                  Begin Assessment
                 </Button>
               </Link>
             </CardContent>
           </Card>
 
           {/* Color Palette */}
-          <Card className="overflow-hidden hover:shadow-luxury transition-all duration-300 group">
-            <div className="aspect-square overflow-hidden bg-gradient-to-br from-primary/5 to-secondary/5">
+          <Card className="overflow-hidden hover:shadow-luxury transition-all duration-500 group border-border/50">
+            <div className="aspect-square overflow-hidden bg-muted">
               <img 
                 src={colorPaletteImage}
-                alt="Seasonal Color Palette"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Seasonal Color Analysis"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
-            <CardHeader>
-              <CardTitle className="text-2xl">Color Palette</CardTitle>
-              <CardDescription className="text-base">
-                AI scan or pick your best season.
+            <CardHeader className="space-y-3">
+              <CardTitle className="text-2xl font-bold">Color Analysis</CardTitle>
+              <CardDescription className="text-base leading-relaxed">
+                AI-powered seasonal color matching for your complexion.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button className="w-full" variant="outline">
-                Open Tool
+              <Button className="w-full border-2 hover:bg-accent h-11" variant="outline">
+                Launch Tool
               </Button>
             </CardContent>
           </Card>
 
           {/* My Wardrobe */}
-          <Card className="overflow-hidden hover:shadow-luxury transition-all duration-300 group">
-            <div className="aspect-square overflow-hidden bg-gradient-to-br from-primary/5 to-secondary/5">
+          <Card className="overflow-hidden hover:shadow-luxury transition-all duration-500 group border-border/50">
+            <div className="aspect-square overflow-hidden bg-muted">
               <img 
                 src={wardrobeDrawerImage}
-                alt="Organized Wardrobe"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Digital Wardrobe"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
-            <CardHeader>
-              <CardTitle className="text-2xl">My Wardrobe</CardTitle>
-              <CardDescription className="text-base">
-                Track items and discover outfit combos.
+            <CardHeader className="space-y-3">
+              <CardTitle className="text-2xl font-bold">Digital Wardrobe</CardTitle>
+              <CardDescription className="text-base leading-relaxed">
+                Catalog your collection and generate endless outfit combinations.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Link to="/wardrobe">
-                <Button className="w-full" variant="outline">
-                  Open Wardrobe
+                <Button className="w-full border-2 hover:bg-accent h-11" variant="outline">
+                  Access Wardrobe
                 </Button>
               </Link>
             </CardContent>
