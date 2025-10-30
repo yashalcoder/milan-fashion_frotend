@@ -23,7 +23,7 @@ const PersonalityStyles = () => {
       name: "Romantic",
       description: "Soft and feminine",
       image: romanticImage,
-      gradient: "from-pink-400 to-rose-500"
+      gradient: "from-taupe to-muted"
     },
     {
       name: "Minimal",

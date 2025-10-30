@@ -78,10 +78,10 @@ const Profile = () => {
               <CardContent>
                 <p className="text-2xl font-bold mb-2">Autumn</p>
                 <div className="flex gap-2 mb-4">
-                  <div className="h-8 w-8 rounded-full bg-amber-700" />
-                  <div className="h-8 w-8 rounded-full bg-orange-600" />
-                  <div className="h-8 w-8 rounded-full bg-emerald-700" />
-                  <div className="h-8 w-8 rounded-full bg-rose-900" />
+                  <div className="h-8 w-8 rounded-full bg-primary" />
+                  <div className="h-8 w-8 rounded-full bg-secondary" />
+                  <div className="h-8 w-8 rounded-full bg-muted" />
+                  <div className="h-8 w-8 rounded-full bg-accent" />
                 </div>
                 <Button variant="outline" size="sm" className="w-full">
                   View Palette

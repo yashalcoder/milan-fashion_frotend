@@ -29,7 +29,7 @@ const SuccessPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
+    <div className="min-h-screen bg-background">
       <Navbar />
       
       <div className="container mx-auto px-4 pt-32 pb-12 flex items-center justify-center">
@@ -50,8 +50,8 @@ const SuccessPage = () => {
                 <div
                   className="w-2 h-2 rounded-full"
                   style={{
-                    backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'][
-                      Math.floor(Math.random() * 5)
+                    backgroundColor: ['hsl(43, 66%, 53%)', 'hsl(0, 0%, 0%)', 'hsl(0, 0%, 100%)', 'hsl(30, 15%, 66%)'][
+                      Math.floor(Math.random() * 4)
                     ],
                   }}
                 />
@@ -62,10 +62,10 @@ const SuccessPage = () => {
 
         <Card className="max-w-2xl w-full shadow-2xl border-0 overflow-hidden">
           {/* Success Icon with Animation */}
-          <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-12 text-center">
+          <div className="bg-gradient-gold p-12 text-center">
             <div className="inline-block animate-bounce">
-              <div className="bg-white rounded-full p-6 shadow-lg">
-                <CheckCircle2 className="h-20 w-20 text-green-600" />
+              <div className="bg-primary rounded-full p-6 shadow-luxury">
+                <CheckCircle2 className="h-20 w-20 text-secondary" />
               </div>
             </div>
           </div>
@@ -73,37 +73,37 @@ const SuccessPage = () => {
           <CardContent className="p-8 md:p-12 text-center space-y-8">
             {/* Success Message */}
             <div>
-              <h1 className="text-4xl font-bold text-gray-900 mb-3">
+              <h1 className="text-4xl font-bold mb-3">
                 Payment Successful! 🎉
               </h1>
-              <p className="text-gray-600 text-xl">
+              <p className="text-muted-foreground text-xl">
                 Thank you for your purchase
               </p>
             </div>
 
             {/* Order Details */}
-            <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-6 space-y-4">
-              <div className="flex items-center justify-center gap-2 text-gray-700">
-                <Package className="h-5 w-5 text-green-600" />
+            <div className="bg-muted/30 rounded-xl p-6 space-y-4">
+              <div className="flex items-center justify-center gap-2">
+                <Package className="h-5 w-5 text-accent" />
                 <span className="font-semibold text-lg">Order Confirmed</span>
               </div>
               {sessionId && (
-                <div className="bg-white p-4 rounded-lg border-2 border-green-200">
-                  <p className="text-xs text-gray-500 mb-1">Order ID</p>
-                  <p className="text-sm font-mono font-semibold text-gray-800">
+                <div className="bg-background p-4 rounded-lg border-2 border-accent">
+                  <p className="text-xs text-muted-foreground mb-1">Order ID</p>
+                  <p className="text-sm font-mono font-semibold">
                     {sessionId.slice(-16)}
                   </p>
                 </div>
               )}
-              <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                 <Mail className="h-4 w-4" />
                 <span>Confirmation email sent</span>
               </div>
             </div>
 
             {/* Info Message */}
-            <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-5">
-              <p className="text-sm text-blue-900 leading-relaxed">
+            <div className="bg-muted/20 border-2 border-accent rounded-xl p-5">
+              <p className="text-sm leading-relaxed">
                 📧 A confirmation email has been sent to your inbox with order details and tracking information. Your items will be shipped within 2-3 business days.
               </p>
             </div>
@@ -112,7 +112,7 @@ const SuccessPage = () => {
             <div className="space-y-3 pt-4">
               <Button 
                 onClick={() => navigate('/results')}
-                className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-lg text-lg py-6"
+                className="w-full shadow-gold text-lg py-6"
                 size="lg"
               >
                 <ShoppingBag className="mr-2 h-5 w-5" />
@@ -132,16 +132,16 @@ const SuccessPage = () => {
 
             {/* Additional Info */}
             <div className="pt-6 border-t-2">
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-muted-foreground">
                 Need help? Contact our support team at{' '}
                 <a 
                   href="mailto:support@yourstore.com" 
-                  className="text-blue-600 hover:underline font-semibold"
+                  className="text-accent hover:underline font-semibold"
                 >
                   support@yourstore.com
                 </a>
               </p>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-muted-foreground mt-2">
                 🔒 Your payment was processed securely by Stripe
               </p>
             </div>
