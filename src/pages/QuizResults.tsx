@@ -81,7 +81,7 @@ const QuizResults = () => {
       
       <main className="container mx-auto px-4 pt-24 pb-12">
         <div className="max-w-4xl mx-auto text-center mb-12">
-          <Badge className="mb-4 bg-gradient-to-r from-primary to-secondary text-white">
+          <Badge className="mb-4 bg-secondary text-white">
             <Sparkles className="mr-2 h-4 w-4" />
             YOUR PERSONALIZED STYLE PROFILE
           </Badge>
@@ -119,7 +119,7 @@ const QuizResults = () => {
                     <Share2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <Badge className="absolute top-4 left-4 bg-gradient-to-r from-primary to-secondary text-white">
+                <Badge className="absolute top-4 left-4 bg-secondary text-white">
                   {outfit.occasion}
                 </Badge>
               </div>
@@ -141,7 +141,7 @@ const QuizResults = () => {
                 
                 <div className="flex items-center justify-between pt-4 border-t">
                   <span className="text-2xl font-bold text-primary">{outfit.price}</span>
-                  <Button className="bg-gradient-to-r from-primary to-secondary shadow-luxury" onClick={()=>{addToCart(outfit)}}>
+                  <Button className="bg-secondary shadow-luxury" onClick={()=>{addToCart(outfit)}}>
                     <ShoppingBag className="mr-2 h-4 w-4" />
                     Add to Cart
                   </Button>
@@ -160,7 +160,7 @@ const QuizResults = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-gradient-to-r from-primary to-secondary shadow-luxury"
+                className="bg-secondary shadow-luxury"
                 onClick={() => navigate("/live")}
               >
                 Book Private Styling
@@ -168,7 +168,7 @@ const QuizResults = () => {
               <Button 
                 size="lg" 
                 variant="outline"
-                className="h-12 px-8 text-base border-2"
+                className="text-base border-2"
                 onClick={() => navigate("/wardrobe")}
               >
                 View My Wardrobe

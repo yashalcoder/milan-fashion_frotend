@@ -39,7 +39,7 @@ const Quiz = () => {
             </CardHeader>
             <CardContent>
               <Link to="/quiz/body-shape">
-                <Button className="w-full bg-gradient-to-r from-primary to-secondary shadow-luxury">
+                <Button className="w-full bg-secondary shadow-luxury">
                   Start Quiz
                 </Button>
               </Link>
