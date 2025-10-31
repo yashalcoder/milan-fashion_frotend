@@ -78,7 +78,7 @@ const Wardrobe = () => {
               Track your items and discover new outfit combinations
             </p>
           </div>
-          <Button className="bg-gradient-to-r from-primary to-secondary shadow-luxury">
+          <Button className="bg-secondary shadow-luxury">
             <Plus className="mr-2 h-5 w-5" />
             Add Item
           </Button>
@@ -138,7 +138,7 @@ const Wardrobe = () => {
               <p className="text-muted-foreground mb-6">
                 Start creating outfit combinations from your wardrobe items
               </p>
-              <Button className="bg-gradient-to-r from-primary to-secondary shadow-luxury">
+              <Button className="bg-secondary shadow-luxury">
                 Create First Outfit
               </Button>
             </div>

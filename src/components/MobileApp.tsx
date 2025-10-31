@@ -52,10 +52,10 @@ const MobileApp = () => {
             </div>
 
             <div className="flex gap-4 mt-8">
-              <Button size="lg" className="flex-1 bg-gradient-to-r from-primary to-secondary shadow-luxury">
+              <Button size="lg" className="flex-1 bg-secondary shadow-luxury">
                 Download for iOS
               </Button>
-              <Button size="lg" variant="outline" className="flex-1">
+              <Button size="lg" variant="outline" className="flex-1 hover:text-white hover:bg-primary">
                 Download for Android
               </Button>
             </div>

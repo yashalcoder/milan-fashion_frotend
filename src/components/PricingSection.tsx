@@ -55,7 +55,7 @@ const PricingSection = () => {
               className={`relative ${plan.popular ? 'border-primary shadow-luxury scale-105' : ''} transition-all hover:shadow-xl`}
             >
               {plan.popular && (
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-secondary text-white">
+                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-secondary  text-white">
                   Most Popular
                 </Badge>
               )}
@@ -76,7 +76,7 @@ const PricingSection = () => {
               </CardContent>
               <CardFooter>
                 <Button 
-                  className={`w-full ${plan.popular ? 'bg-gradient-to-r from-primary to-secondary shadow-luxury' : ''}`}
+                  className={`w-full ${plan.popular ? 'bg-secondary  shadow-luxury' : ''}`}
                   variant={plan.popular ? 'default' : 'outline'}
                 >
                   Select {plan.name}

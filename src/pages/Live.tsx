@@ -56,7 +56,7 @@ const Live = () => {
                     <CardTitle className="text-2xl mb-2">Live Shopping Session</CardTitle>
                     <CardDescription className="text-base">with {session.stylist}</CardDescription>
                   </div>
-                  <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
+                  <Badge className="bg-secondary text-white">
                     {session.available} spots left
                   </Badge>
                 </div>
@@ -85,7 +85,7 @@ const Live = () => {
                     </div>
                   </div>
                 </div>
-                <Button className="w-full sm:w-auto bg-gradient-to-r from-primary to-secondary shadow-luxury">
+                <Button className="w-full sm:w-auto bg-secondary shadow-luxury">
                   Book This Session - $89
                 </Button>
               </CardContent>

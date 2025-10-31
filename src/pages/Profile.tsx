@@ -34,7 +34,7 @@ const Profile = () => {
                   <h1 className="text-3xl font-bold mb-2">Welcome Back!</h1>
                   <p className="text-muted-foreground mb-4">Manage your style profile and wardrobe</p>
                   <div className="flex gap-2">
-                    <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
+                    <Badge className="bg-secondary text-white">
                       Premium Member
                     </Badge>
                     <Badge variant="outline">Body Shape: Hourglass</Badge>
@@ -124,7 +124,7 @@ const Profile = () => {
                   </div>
                 ))}
               </div>
-              <Button className="w-full mt-6 bg-gradient-to-r from-primary to-secondary shadow-luxury">
+              <Button className="w-full mt-6 bg-secondary shadow-luxury">
                 Add New Items
               </Button>
             </CardContent>

@@ -5,7 +5,7 @@ import Services from "@/components/Services";
 import PersonalityStyles from "@/components/PersonalityStyles";
 import PricingSection from "@/components/PricingSection";
 import MobileApp from "@/components/MobileApp";
-
+import Footer from "@/components/footer.jsx"
 const Index = () => {
   return (
     <div className="min-h-screen">
@@ -16,6 +16,7 @@ const Index = () => {
       <PersonalityStyles />
       <PricingSection />
       <MobileApp />
+      <Footer/>
     </div>
   );
 };

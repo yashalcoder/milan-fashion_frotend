@@ -22,9 +22,9 @@ const Hero = () => {
           EXCLUSIVE MILAN EXPERIENCE
         </Badge>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+        <h1 className="text-5xl md:text-7xl font-bold text-secondary mb-6 leading-tight">
           Get Styled <br />
-          <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <span className=" bg-clip-text text-secondary">
             Live from Milan!
           </span>
         </h1>
@@ -35,11 +35,11 @@ const Hero = () => {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-          <Button size="lg" className="bg-gradient-to-r from-primary to-secondary text-white shadow-luxury hover:shadow-xl transition-all">
+          <Button size="lg" className="bg-secondary text-black shadow-luxury hover:shadow-xl transition-all hover:bg-primary hover:text-white">
             Book Your Session
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
-          <Button size="lg" variant="outline" className="border-white text-black hover:bg-white/10 backdrop-blur-sm">
+          <Button size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-primary hover:text-white">
             <Phone className="mr-2 h-5 w-5" />
             Contact Stylist
           </Button>

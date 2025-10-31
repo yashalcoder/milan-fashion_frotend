@@ -14,6 +14,7 @@ import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import CartPage from "./pages/Cart";
 import SuccessPage from './pages/Success'; // ya jahan bhi file save ki ho
+import './index.css'
 const queryClient = new QueryClient();
 
 const App = () => (

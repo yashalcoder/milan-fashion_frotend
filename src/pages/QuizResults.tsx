@@ -80,12 +80,11 @@ const QuizResults = () => {
       <Navbar />
       
       <main className="container mx-auto px-4 pt-24 pb-12">
-        <div className="max-w-4xl mx-auto text-center mb-16">
-          <div className="inline-block mb-6">
-            <Badge className="text-xs tracking-widest uppercase bg-secondary text-secondary-foreground px-4 py-2">
-              Curated for {bodyShape || "Your Shape"}
-            </Badge>
-          </div>
+        <div className="max-w-4xl mx-auto text-center mb-12">
+          <Badge className="mb-4 bg-gradient-to-r from-primary to-secondary text-white">
+            <Sparkles className="mr-2 h-4 w-4" />
+            YOUR PERSONALIZED STYLE PROFILE
+          </Badge>
           
           <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
             Shop by Body Shape
@@ -120,7 +119,7 @@ const QuizResults = () => {
                     <Share2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <Badge className="absolute top-6 left-6 bg-black/80 backdrop-blur-sm text-white border-0 px-3 py-1">
+                <Badge className="absolute top-4 left-4 bg-gradient-to-r from-primary to-secondary text-white">
                   {outfit.occasion}
                 </Badge>
               </div>
@@ -140,12 +139,9 @@ const QuizResults = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-between pt-6 border-t border-border/50">
-                  <span className="text-3xl font-bold tracking-tight">{outfit.price}</span>
-                  <Button 
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 shadow-lg h-11" 
-                    onClick={() => { addToCart(outfit) }}
-                  >
+                <div className="flex items-center justify-between pt-4 border-t">
+                  <span className="text-2xl font-bold text-primary">{outfit.price}</span>
+                  <Button className="bg-gradient-to-r from-primary to-secondary shadow-luxury" onClick={()=>{addToCart(outfit)}}>
                     <ShoppingBag className="mr-2 h-4 w-4" />
                     Add to Cart
                   </Button>
@@ -164,7 +160,7 @@ const QuizResults = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg h-12 px-8 text-base"
+                className="bg-gradient-to-r from-primary to-secondary shadow-luxury"
                 onClick={() => navigate("/live")}
               >
                 Book Private Styling

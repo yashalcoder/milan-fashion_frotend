@@ -147,7 +147,7 @@ const CartPage = () => {
             </p>
             <Button 
               onClick={() => navigate('/results')}
-              className="bg-gradient-to-r from-primary to-secondary"
+              className="bg-secondary"
             >
               Browse Outfits
             </Button>
@@ -261,7 +261,7 @@ const CartPage = () => {
                     </div>
 
                     <Button 
-                      className="w-full bg-gradient-to-r from-primary to-secondary shadow-luxury"
+                      className="w-full bg-secondary shadow-luxury"
                       size="lg"
                       onClick={handleCheckout}
                       disabled={loading}
