@@ -41,43 +41,55 @@ const PricingSection = () => {
   ];
 
   return (
-    <section className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Payment Plans</h2>
-          <p className="text-muted-foreground">Choose a plan that fits your goals</p>
+    <section className="luxury-section bg-background">
+      <div className="luxury-container">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="font-heading text-5xl md:text-6xl font-light mb-6 tracking-luxury">
+            Payment Plans
+          </h2>
+          <p className="text-muted-foreground text-lg leading-luxury font-light">
+            Choose a plan that fits your goals
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
           {plans.map((plan, index) => (
             <Card 
               key={index} 
-              className={`relative ${plan.popular ? 'border-primary shadow-luxury scale-105' : ''} transition-all hover:shadow-xl`}
+              className={`relative border-border/30 transition-all duration-500 hover:shadow-xl animate-fade-in ${
+                plan.popular ? 'border-accent shadow-luxury scale-105' : ''
+              }`}
+              style={{ animationDelay: `${index * 0.15}s` }}
             >
               {plan.popular && (
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-secondary  text-white">
+                <Badge className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-background uppercase tracking-wide-luxury">
                   Most Popular
                 </Badge>
               )}
-              <CardHeader>
-                <CardTitle className="text-2xl">{plan.name}</CardTitle>
-                <div className="text-4xl font-bold text-primary mt-2">{plan.price}</div>
-                <CardDescription className="mt-2">{plan.description}</CardDescription>
+              <CardHeader className="space-y-6 p-8">
+                <CardTitle className="font-heading text-3xl font-normal tracking-luxury">
+                  {plan.name}
+                </CardTitle>
+                <div className="font-heading text-5xl font-light text-accent">{plan.price}</div>
+                <CardDescription className="text-base leading-luxury font-light">
+                  {plan.description}
+                </CardDescription>
               </CardHeader>
-              <CardContent>
-                <ul className="space-y-3">
+              <CardContent className="p-8 pt-0">
+                <ul className="space-y-4 mb-8">
                   {plan.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span>{feature}</span>
+                    <li key={featureIndex} className="flex items-start gap-3">
+                      <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
+                      <span className="font-light">{feature}</span>
                     </li>
                   ))}
                 </ul>
               </CardContent>
-              <CardFooter>
+              <CardFooter className="p-8 pt-0">
                 <Button 
-                  className={`w-full ${plan.popular ? 'bg-secondary  shadow-luxury' : ''}`}
-                  variant={plan.popular ? 'default' : 'outline'}
+                  className={`w-full ${plan.popular ? 'bg-accent hover:bg-accent/90' : ''}`}
+                  variant={plan.popular ? 'luxury' : 'outline'}
+                  size="lg"
                 >
                   Select {plan.name}
                 </Button>

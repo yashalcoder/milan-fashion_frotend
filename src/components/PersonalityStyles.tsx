@@ -11,54 +11,61 @@ const PersonalityStyles = () => {
       name: "Bohemian",
       description: "Free-spirited and artistic",
       image: bohemianImage,
-      gradient: "from-amber-500 to-orange-500"
     },
     {
       name: "Career",
       description: "Professional and polished",
       image: careerImage,
-      gradient: "from-slate-700 to-slate-900"
     },
     {
       name: "Romantic",
       description: "Soft and feminine",
       image: romanticImage,
-      gradient: "from-taupe to-muted"
     },
     {
       name: "Minimal",
       description: "Clean and sophisticated",
       image: minimalImage,
-      gradient: "from-neutral-300 to-stone-400"
     }
   ];
 
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Shop by Personality</h2>
-          <p className="text-muted-foreground">Find your unique style vibe</p>
+    <section className="luxury-section bg-muted/20">
+      <div className="luxury-container">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="font-heading text-5xl md:text-6xl font-light mb-6 tracking-luxury">
+            Shop by Personality
+          </h2>
+          <p className="text-muted-foreground text-lg leading-luxury font-light">
+            Find your unique style vibe
+          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {personalities.map((personality, index) => (
             <Link 
               key={index} 
               to={`/inspiration?personality=${personality.name.toLowerCase()}`}
+              className="group"
             >
-              <Card className="group overflow-hidden hover:shadow-luxury transition-all duration-300 hover:-translate-y-2 cursor-pointer">
+              <Card className="luxury-card overflow-hidden border-border/30 animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
                 <div className="aspect-[3/4] overflow-hidden relative">
                   <img 
                     src={personality.image} 
                     alt={personality.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className={`absolute inset-0 bg-gradient-to-t ${personality.gradient} opacity-20 group-hover:opacity-30 transition-opacity`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
                 </div>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-2">{personality.name}</h3>
-                  <p className="text-muted-foreground text-sm">{personality.description}</p>
+                <CardContent className="p-6 space-y-2">
+                  <h3 className="font-heading text-2xl font-normal tracking-luxury">
+                    {personality.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm font-light">
+                    {personality.description}
+                  </p>
                 </CardContent>
               </Card>
             </Link>

@@ -25,23 +25,37 @@ const StyleJourney = () => {
   ];
 
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Start Your Style Journey</h2>
-          <p className="text-muted-foreground">Three simple steps to transform your wardrobe</p>
+    <section className="luxury-section bg-background">
+      <div className="luxury-container">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="font-heading text-5xl md:text-6xl font-light mb-6 tracking-luxury">
+            Start Your Style Journey
+          </h2>
+          <p className="text-muted-foreground text-lg leading-luxury font-light">
+            Three simple steps to transform your wardrobe
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {steps.map((step, index) => (
-            <Link key={index} to={step.link}>
-              <Card className="group hover:shadow-luxury transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 hover:border-primary/20">
-                <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                    <step.icon className="h-8 w-8 text-primary" />
+            <Link 
+              key={index} 
+              to={step.link}
+              className="group"
+            >
+              <Card className="luxury-card border-border/30 h-full transition-all duration-500 hover:border-accent/30 animate-fade-in"
+                style={{ animationDelay: `${index * 0.15}s` }}
+              >
+                <CardContent className="p-10 text-center space-y-6">
+                  <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mx-auto group-hover:bg-accent/20 transition-all duration-500 group-hover:scale-110">
+                    <step.icon className="h-10 w-10 text-accent" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
+                  <h3 className="font-heading text-2xl font-normal tracking-luxury">
+                    {step.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-luxury font-light">
+                    {step.description}
+                  </p>
                 </CardContent>
               </Card>
             </Link>

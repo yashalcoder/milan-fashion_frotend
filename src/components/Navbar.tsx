@@ -1,54 +1,65 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Home, Image, ClipboardList, Video, User, ShoppingCart } from "lucide-react";
+import { Home, Image, ClipboardList, Video, User, ShoppingCart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import logo from "@/assets/logo.jpg"
+
 const Navbar = () => {
-const cartData = localStorage.getItem("cart");
-const cartCount = cartData ? JSON.parse(cartData).length : 0;
-const navigate=useNavigate();
+  const cartData = localStorage.getItem("cart");
+  const cartCount = cartData ? JSON.parse(cartData).length : 0;
+  const navigate = useNavigate();
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-            <Sparkles className="h-6 w-6 text-primary" />
-            {/* <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> */}
-            {/* <img src={logo} className="w-11 h-11"/> */}
-            <span className="bg-clip-text text-primary">
-              Global Fashion Stylist
-            </span>
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-border/30">
+      <div className="luxury-container">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link 
+            to="/" 
+            className="font-heading text-2xl md:text-3xl font-light tracking-luxury text-foreground hover:text-accent transition-colors duration-300"
+          >
+            Global Fashion Stylist
           </Link>
 
-          <div className="hidden md:flex items-center gap-6">
-            <Link to="/" className="flex items-center gap-2 text-sm font-medium hover:text-secondary transition-colors">
-              <Home className="h-4 w-4" />
+          {/* Navigation Links */}
+          <div className="hidden lg:flex items-center gap-10">
+            <Link to="/" className="luxury-link text-sm uppercase tracking-wide-luxury font-light hover:text-accent">
               Home
             </Link>
-            <Link to="/inspiration" className="flex items-center gap-2 text-sm font-medium hover:text-secondary transition-colors">
-              <Image className="h-4 w-4" />
+            <Link to="/inspiration" className="luxury-link text-sm uppercase tracking-wide-luxury font-light hover:text-accent">
               Inspiration
             </Link>
-            <Link to="/quiz" className="flex items-center gap-2 text-sm font-medium hover:text-secondary transition-colors">
-              <ClipboardList className="h-4 w-4" />
+            <Link to="/quiz" className="luxury-link text-sm uppercase tracking-wide-luxury font-light hover:text-accent">
               Quiz
             </Link>
-            <Link to="/live" className="flex items-center gap-2 text-sm font-medium hover:text-secondary transition-colors">
-              <Video className="h-4 w-4" />
+            <Link to="/live" className="luxury-link text-sm uppercase tracking-wide-luxury font-light hover:text-accent">
               Live
             </Link>
-            <Link to="/profile" className="flex items-center gap-2 text-sm font-medium hover:text-secondary transition-colors">
-              <User className="h-4 w-4" />
+            <Link to="/profile" className="luxury-link text-sm uppercase tracking-wide-luxury font-light hover:text-accent">
               Profile
             </Link>
           </div>
-           <div className="text-primary hover:cursor-pointer" onClick={()=>{navigate('/cart')}} >
-            <div>{cartCount}</div>
-            <ShoppingCart size={20}/>
-           </div>
-          <Button className="bg-secondary text-white shadow-luxury">
-            Download App
-          </Button>
+
+          {/* Actions */}
+          <div className="flex items-center gap-6">
+            {/* Cart */}
+            <button 
+              onClick={() => navigate('/cart')} 
+              className="relative group"
+              aria-label="Shopping cart"
+            >
+              <ShoppingCart className="h-5 w-5 text-foreground group-hover:text-accent transition-colors duration-300" />
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-accent text-background text-xs font-medium w-5 h-5 rounded-full flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            {/* CTA Button */}
+            <Button variant="luxury" size="default" className="hidden md:inline-flex">
+              Download App
+            </Button>
+          </div>
         </div>
       </div>
     </nav>

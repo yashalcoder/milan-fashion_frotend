@@ -28,46 +28,56 @@ const MobileApp = () => {
   ];
 
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Style On The Go</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+    <section className="luxury-section bg-muted/20">
+      <div className="luxury-container">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="font-heading text-5xl md:text-6xl font-light mb-6 tracking-luxury">
+            Style On The Go
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-luxury font-light">
             Download our mobile app to access your style profile, outfit recommendations, and connect with your personal Milan stylist anytime, anywhere.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
-          <div className="order-2 md:order-1">
+        <div className="grid lg:grid-cols-2 gap-16 max-w-7xl mx-auto items-center">
+          <div className="order-2 lg:order-1 space-y-10">
             <div className="grid sm:grid-cols-2 gap-6">
               {features.map((feature, index) => (
-                <Card key={index} className="hover:shadow-card transition-shadow">
-                  <CardContent className="p-6">
-                    <feature.icon className="h-10 w-10 text-primary mb-4" />
-                    <h3 className="font-bold mb-2">{feature.title}</h3>
-                    <p className="text-sm text-muted-foreground">{feature.description}</p>
+                <Card 
+                  key={index} 
+                  className="luxury-card border-border/30 animate-fade-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <CardContent className="p-8 space-y-4">
+                    <feature.icon className="h-12 w-12 text-accent" />
+                    <h3 className="font-heading text-xl font-normal tracking-luxury">
+                      {feature.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-luxury font-light">
+                      {feature.description}
+                    </p>
                   </CardContent>
                 </Card>
               ))}
             </div>
 
-            <div className="flex gap-4 mt-8">
-              <Button size="lg" className="flex-1 bg-secondary shadow-luxury">
+            <div className="flex flex-col sm:flex-row gap-6">
+              <Button size="xl" variant="luxury" className="flex-1">
                 Download for iOS
               </Button>
-              <Button size="lg" variant="outline" className="flex-1 hover:text-white hover:bg-primary">
+              <Button size="xl" variant="outline" className="flex-1">
                 Download for Android
               </Button>
             </div>
           </div>
 
-          <div className="order-1 md:order-2">
+          <div className="order-1 lg:order-2 animate-fade-in">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 blur-3xl rounded-full" />
+              <div className="absolute inset-0 bg-accent/20 blur-3xl rounded-full animate-luxury-pulse" />
               <img 
                 src={mobileAppImage}
-                alt="Mobile App"
-                className="relative rounded-3xl shadow-2xl"
+                alt="Mobile App showcasing style profile and outfit recommendations"
+                className="relative rounded-2xl shadow-2xl transition-transform duration-700 hover:scale-105"
               />
             </div>
           </div>

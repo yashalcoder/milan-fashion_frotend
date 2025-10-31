@@ -29,28 +29,38 @@ const Services = () => {
   ];
 
   return (
-    <section className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Exclusive Services</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+    <section className="luxury-section bg-muted/20">
+      <div className="luxury-container">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="font-heading text-5xl md:text-6xl font-light mb-6 tracking-luxury">
+            Our Exclusive Services
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-luxury font-light">
             Elevate your style with personalized fashion experiences crafted in the fashion capital of the world
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-10 max-w-7xl mx-auto">
           {services.map((service, index) => (
-            <Card key={index} className="overflow-hidden group hover:shadow-luxury transition-all duration-300">
+            <Card 
+              key={index} 
+              className="overflow-hidden luxury-card border-border/30 bg-card animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
               <div className="aspect-video overflow-hidden">
                 <img 
                   src={service.image} 
                   alt={service.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
-              <CardHeader>
-                <CardTitle className="text-2xl">{service.title}</CardTitle>
-                <CardDescription className="text-base">{service.description}</CardDescription>
+              <CardHeader className="space-y-4 p-8">
+                <CardTitle className="font-heading text-3xl font-normal tracking-luxury">
+                  {service.title}
+                </CardTitle>
+                <CardDescription className="text-base leading-luxury font-light">
+                  {service.description}
+                </CardDescription>
               </CardHeader>
             </Card>
           ))}
