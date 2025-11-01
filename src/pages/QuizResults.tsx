@@ -17,6 +17,13 @@ const QuizResults = () => {
   const [userEmail, setUserEmail] = useState<string>("");
  
   useEffect(() => {
+    // Check subscription status
+    const hasSubscription = localStorage.getItem('hasSubscription');
+    if (!hasSubscription) {
+      navigate('/quiz-subscription');
+      return;
+    }
+
     const stateBodyShape = location.state?.bodyShape;
     const stateEmail = location.state?.email;
     const storedBodyShape = localStorage.getItem('userBodyShape');
@@ -24,7 +31,7 @@ const QuizResults = () => {
     
     setBodyShape(stateBodyShape || storedBodyShape || "");
     setUserEmail(stateEmail || storedEmail || "");
-  }, [location]);
+  }, [location, navigate]);
 
   const [cart, setCart] = useState(() => {
     const saved = localStorage.getItem('cart');
@@ -81,16 +88,16 @@ const QuizResults = () => {
       
       <main className="container mx-auto px-4 pt-24 pb-12">
         <div className="max-w-4xl mx-auto text-center mb-12">
-          <Badge className="mb-4 bg-secondary text-white">
+          <Badge className="mb-4 bg-primary text-white">
             <Sparkles className="mr-2 h-4 w-4" />
             YOUR PERSONALIZED STYLE PROFILE
           </Badge>
           
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+          <h1 className="font-heading text-4xl md:text-6xl font-light mb-6 tracking-luxury">
             Shop by Body Shape
           </h1>
           
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground text-lg leading-luxury font-light max-w-2xl mx-auto">
             Exclusively curated outfits that complement your {bodyShape} silhouette by Milan's premier stylists.
           </p>
         </div>
@@ -125,7 +132,7 @@ const QuizResults = () => {
               </div>
               
               <CardHeader className="space-y-3">
-                <CardTitle className="text-2xl font-bold">{outfit.title}</CardTitle>
+                <CardTitle className="text-2xl  font-bold">{outfit.title}</CardTitle>
                 <CardDescription className="text-base leading-relaxed">{outfit.description}</CardDescription>
               </CardHeader>
               
@@ -141,7 +148,7 @@ const QuizResults = () => {
                 
                 <div className="flex items-center justify-between pt-4 border-t">
                   <span className="text-2xl font-bold text-primary">{outfit.price}</span>
-                  <Button className="bg-secondary shadow-luxury" onClick={()=>{addToCart(outfit)}}>
+                  <Button className="bg-primary shadow-luxury" onClick={()=>{addToCart(outfit)}}>
                     <ShoppingBag className="mr-2 h-4 w-4" />
                     Add to Cart
                   </Button>
@@ -152,26 +159,28 @@ const QuizResults = () => {
         </div>
 
         <Card className="max-w-4xl mx-auto bg-muted/30 border-border/50">
-          <CardContent className="p-12 text-center">
-            <h3 className="text-3xl md:text-4xl font-bold mb-4">Elevate Your Wardrobe Further</h3>
-            <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-              Connect with our Milan-based stylists for live shopping sessions and bespoke styling consultations
-            </p>
+          <CardContent className="p-12 text-center space-y-8">
+            <div>
+              <h3 className="font-heading text-3xl md:text-4xl font-light mb-4 tracking-luxury">Explore More Style Options</h3>
+              <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto leading-luxury font-light">
+                Discover additional collections organized by personality and lifestyle
+              </p>
+            </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-secondary shadow-luxury"
-                onClick={() => navigate("/live")}
+                variant="outline"
+                className="  text-base border-2 font-light tracking-wide"
+                onClick={() => navigate("/inspiration")}
               >
-                Book Private Styling
+                Shop by Style
               </Button>
               <Button 
                 size="lg" 
-                variant="outline"
-                className="text-base border-2"
-                onClick={() => navigate("/wardrobe")}
+                className="bg-secondary text-white font-light tracking-wide uppercase hover:opacity-90"
+                onClick={() => navigate("/live")}
               >
-                View My Wardrobe
+                Book Private Styling
               </Button>
             </div>
           </CardContent>

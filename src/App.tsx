@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Inspiration from "./pages/Inspiration";
 import Quiz from "./pages/Quiz";
 import BodyShapeQuiz from "./pages/BodyShapeQuiz";
+import QuizSubscription from "./pages/QuizSubscription";
 import QuizResults from "./pages/QuizResults";
 import Wardrobe from "./pages/Wardrobe";
 import Live from "./pages/Live";
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/inspiration" element={<Inspiration />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/quiz/body-shape" element={<BodyShapeQuiz />} />
+          <Route path="/quiz-subscription" element={<QuizSubscription />} />
           <Route path="/quiz-results" element={<QuizResults />} />
           <Route path="/wardrobe" element={<Wardrobe />} />
           <Route path="/live" element={<Live />} />

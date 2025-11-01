@@ -1,4 +1,5 @@
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,16 @@ import { Heart, ShoppingBag } from "lucide-react";
 
 const Inspiration = () => {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const personality = searchParams.get("personality") || "all";
+
+  useEffect(() => {
+    // Check subscription status
+    const hasSubscription = localStorage.getItem('hasSubscription');
+    if (!hasSubscription) {
+      navigate('/quiz');
+    }
+  }, [navigate]);
 
   const inspirationItems = [
     {
@@ -53,11 +63,11 @@ const Inspiration = () => {
       
       <main className="container mx-auto px-4 pt-24 pb-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Style Inspiration
+          <h1 className="font-heading text-4xl md:text-6xl font-light mb-6 tracking-luxury">
+            Shop by Style
           </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Discover curated looks from Milan's top boutiques, tailored to your personal style
+          <p className="text-muted-foreground text-lg leading-luxury font-light max-w-2xl mx-auto">
+            Explore curated collections organized by personality. A complement to your body shape recommendations.
           </p>
         </div>
 

@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import StyleJourney from "@/components/StyleJourney";
 import Services from "@/components/Services";
-import PersonalityStyles from "@/components/PersonalityStyles";
+import BodyShapes from "@/components/BodyShapes";
 import PricingSection from "@/components/PricingSection";
 import MobileApp from "@/components/MobileApp";
 import Footer from "@/components/Footer";
@@ -12,8 +12,8 @@ const Index = () => {
       <Navbar />
       <Hero />
       <StyleJourney />
+      <BodyShapes />
       <Services />
-      <PersonalityStyles />
       <PricingSection />
       <MobileApp />
       <Footer/>
