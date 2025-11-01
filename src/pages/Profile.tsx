@@ -120,7 +120,7 @@ const Profile = () => {
                     className="flex justify-between items-center p-4 rounded-lg border hover:border-primary/50 transition-colors cursor-pointer"
                   >
                     <span className="font-medium">{item.category}</span>
-                    <Badge variant="secondary">{item.count} items</Badge>
+                    <Badge variant="secondary" className="text-white">{item.count} items</Badge>
                   </div>
                 ))}
               </div>

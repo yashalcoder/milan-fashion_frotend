@@ -199,7 +199,7 @@ const CartPage = () => {
                             <p className="text-sm text-muted-foreground mb-2">
                               {item.description}
                             </p>
-                            <Badge variant="outline" className="mb-3">
+                            <Badge variant="outline"  className="mb-3">
                               {item.occasion}
                             </Badge>
                           </div>
@@ -215,7 +215,7 @@ const CartPage = () => {
                         
                         <div className="flex flex-wrap gap-2 mb-4">
                           {item.items.map((subItem, index) => (
-                            <Badge key={index} variant="secondary" className="text-xs">
+                            <Badge key={index} variant="secondary" className="text-xs text-white">
                               {subItem}
                             </Badge>
                           ))}
